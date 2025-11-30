@@ -99,7 +99,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl backdrop-blur-md bg-white/10 border border-white/20 
                                focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30 outline-none text-white placeholder-gray-500"
-                    placeholder="John Doe"
+                    placeholder="Akankasha"
                   />
                 </div>
 
