@@ -103,9 +103,16 @@ export default function ManagerDashboard() {
     }
   };
 
+ 
   const presentToday = todayStatus.filter((a) => a.status === 'present' || a.status === 'late');
   const lateToday = todayStatus.filter((a) => a.status === 'late');
+
+  // Absentees = employees without attendance today
+  const todayUserIds = todayStatus.map((a) => a.user_id);
+  const absentToday = allEmployees.filter((e) => e.role === 'employee' && !todayUserIds.includes(e.id));
+
   const totalEmployees = allEmployees.filter((e) => e.role === 'employee').length;
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
@@ -206,7 +213,7 @@ export default function ManagerDashboard() {
             {
               icon: XCircle,
               label: 'Absent Today',
-              value: totalEmployees - presentToday.length,
+              value: absentToday.length, 
               color: 'from-red-500 to-red-600',
               lightBg: 'bg-red-500/20',
             },
